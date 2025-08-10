@@ -1,0 +1,25 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "خطأ";
+}
+
+<h1 class="text-danger">خطأ.</h1>
+<h2 class="text-danger">حدث خطأ أثناء معالجة طلبك.</h2>
+
+@if (Model.ShowRequestId)
+{
+    <p>
+        <strong>معرّف الطلب:</strong> <code>@Model.RequestId</code>
+    </p>
+}
+
+<h3>وضع التطوير</h3>
+<p>
+    تبديل البيئة إلى <strong>تطوير</strong> سيعرض معلومات أكثر تفصيلاً حول الخطأ الذي حدث.
+</p>
+<p>
+    <strong>لا ينبغي تمكين بيئة التطوير للتطبيقات المنشورة.</strong>
+    قد يؤدي ذلك إلى عرض معلومات حساسة من الاستثناءات للمستخدمين النهائيين.
+    لتصحيح الأخطاء محلياً، قم بتمكين بيئة <strong>التطوير</strong> عن طريق تعيين متغير البيئة <strong>ASPNETCORE_ENVIRONMENT</strong> إلى <strong>Development</strong>
+    ثم إعادة تشغيل التطبيق.
+</p>

@@ -1,0 +1,121 @@
+﻿@model OrderVM
+
+<form method="post">
+    <input asp-for="OrderHeader.Id" type="hidden" />
+    <div class="container mt-5">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-header bg-primary text-white py-3 rounded-top">
+                <div class="row">
+                    <div class="col-12 col-md-6">
+                        <h4><i class="bi bi-cart-check"></i> Order Summary</h4>
+                    </div>
+                    <div class="col-12 col-md-6 text-end">
+                        <a asp-action="Index" class="btn btn-outline-light shadow-sm rounded-pill">
+                            <i class="bi bi-arrow-left-circle"></i> Back to Orders
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body bg-light p-5">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <h5 class="text-primary mb-4">Pickup Details</h5>
+                        <div class="row g-3">
+                            <div class="col-3">Name</div>
+                            <div class="col-9">
+                                <input asp-for="OrderHeader.Name" type="text" class="form-control rounded-3 shadow-sm"
+                                       readonly="@(User.IsInRole(SD.Role_Admin) || User.IsInRole(SD.Role_Employee) ? false : true)" />
+                                <span asp-validation-for="OrderHeader.Name" class="text-danger small"></span>
+                            </div>
+                            <div class="col-3">Phone</div>
+                            <div class="col-9">
+                                <input asp-for="OrderHeader.PhoneNumber" type="text" class="form-control rounded-3 shadow-sm"
+                                       readonly="@(User.IsInRole(SD.Role_Admin) || User.IsInRole(SD.Role_Employee) ? false : true)" />
+                                <span asp-validation-for="OrderHeader.PhoneNumber" class="text-danger small"></span>
+                            </div>
+                            <div class="col-3">Address</div>
+                            <div class="col-9">
+                                <input asp-for="OrderHeader.StreetAddress" type="text" class="form-control rounded-3 shadow-sm"
+                                       readonly="@(User.IsInRole(SD.Role_Admin) || User.IsInRole(SD.Role_Employee) ? false : true)" />
+                                <span asp-validation-for="OrderHeader.StreetAddress" class="text-danger small"></span>
+                            </div>
+                            <div class="col-3">City</div>
+                            <div class="col-9">
+                                <input asp-for="OrderHeader.City" type="text" class="form-control rounded-3 shadow-sm"
+                                       readonly="@(User.IsInRole(SD.Role_Admin) || User.IsInRole(SD.Role_Employee) ? false : true)" />
+                                <span asp-validation-for="OrderHeader.City" class="text-danger small"></span>
+                            </div>
+                            <div class="col-3">State</div>
+                            <div class="col-9">
+                                <input asp-for="OrderHeader.State" type="text" class="form-control rounded-3 shadow-sm"
+                                       readonly="@(User.IsInRole(SD.Role_Admin) || User.IsInRole(SD.Role_Employee) ? false : true)" />
+                                <span asp-validation-for="OrderHeader.State" class="text-danger small"></span>
+                            </div>
+                            <div class="col-3">Postal Code</div>
+                            <div class="col-9">
+                                <input asp-for="OrderHeader.PostalCode" type="text" class="form-control rounded-3 shadow-sm"
+                                       readonly="@(User.IsInRole(SD.Role_Admin) || User.IsInRole(SD.Role_Employee) ? false : true)" />
+                                <span asp-validation-for="OrderHeader.PostalCode" class="text-danger small"></span>
+                            </div>
+                            <div class="col-3">Email</div>
+                            <div class="col-9">
+                                <input asp-for="OrderHeader.ApplicationUser.Email" type="text" readonly class="form-control rounded-3 shadow-sm" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 offset-lg-1">
+                        <h5 class="text-primary mb-4">Order Items</h5>
+                        <ul class="list-group mb-4 shadow-sm rounded-3">
+                            @foreach (var detail in Model.OrderDetail)
+                            {
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="text-primary mb-1">@detail.Product.Title</h6>
+                                        <small>Price: @detail.Price.ToString("c") | Quantity: @detail.Count</small>
+                                    </div>
+                                    <span class="text-success fw-bold">@((detail.Count * detail.Price).ToString("c"))</span>
+                                </li>
+                            }
+                            <li class="list-group-item bg-primary text-white">
+                                <div class="d-flex justify-content-between">
+                                    <strong>Total</strong>
+                                    <strong>@Model.OrderHeader.OrderTotal.ToString("c")</strong>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function validateInput() {
+            const trackingNumber = document.getElementById("trackingNumber").value.trim();
+            const carrier = document.getElementById("carrier").value.trim();
+
+            if (!trackingNumber) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Oops...',
+                    text: 'Please enter the tracking number!',
+                });
+                return false;
+            }
+
+            if (!carrier) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Oops...',
+                    text: 'Please enter the carrier!',
+                });
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+}

@@ -1,0 +1,22 @@
+﻿@page
+@model RegisterConfirmationModel
+@{
+    ViewData["Title"] = "تأكيد التسجيل";
+}
+
+<h1>@ViewData["Title"]</h1>
+@{
+    if (@Model.DisplayConfirmAccountLink)
+    {
+        <p>
+            هذا التطبيق ليس لديه حاليًا مرسل بريد إلكتروني حقيقي مسجل، راجع <a href="https://aka.ms/aspaccountconf">هذه الوثائق</a> لمعرفة كيفية تكوين مرسل بريد إلكتروني حقيقي.
+            عادةً ما يُرسل بالبريد الإلكتروني: <a id="confirm-link" href="@Model.EmailConfirmationUrl">انقر هنا لتأكيد حسابك</a>
+        </p>
+    }
+    else
+    {
+        <p>
+            يرجى التحقق من بريدك الإلكتروني لتأكيد حسابك.
+        </p>
+    }
+}

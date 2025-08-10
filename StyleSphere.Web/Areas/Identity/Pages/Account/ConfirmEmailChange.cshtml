@@ -1,0 +1,14 @@
+﻿@page
+@model ConfirmEmailChangeModel
+@{
+    ViewData["Title"] = "Confirm Email Change";
+}
+
+<h1 class="text-center">@ViewData["Title"]</h1>
+<div class="text-center mt-4">
+    <partial name="_StatusMessage" model="Model.StatusMessage" />
+    <p class="text-muted">
+        If you have recently requested to change your email address, please check your inbox for a confirmation link.
+    </p>
+    <i class="bi bi-envelope-fill" style="font-size: 2rem; color: #007bff;"></i>
+</div>

@@ -1,0 +1,45 @@
+﻿@model Category
+
+<div class="card shadow-lg border-0 rounded-4 mt-5">
+    <div class="card-header bg-primary text-white text-center py-3 rounded-top">
+        <h2 class="mb-0">
+            <i class="bi bi-folder-plus"></i> Create Category
+        </h2>
+    </div>
+    <div class="card-body bg-light p-5">
+        <form method="post" class="row g-4">
+            <div class="col-12">
+                <div class="form-floating">
+                    <input asp-for="Name" class="form-control border-0 shadow-sm rounded-3" placeholder="Category Name" />
+                    <label asp-for="Name" class="text-secondary">Category Name</label>
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="form-floating">
+                    <input asp-for="DisplayOrder" class="form-control border-0 shadow-sm rounded-3" placeholder="Display Order" />
+                    <label asp-for="DisplayOrder" class="text-secondary">Display Order</label>
+                    <span asp-validation-for="DisplayOrder" class="text-danger small"></span>
+                </div>
+            </div>
+            <div class="col-12 text-center pt-4">
+                <div class="row justify-content-center g-3">
+                    <div class="col-md-3">
+                        <button type="submit" class="btn btn-success w-100 shadow-sm rounded-pill">
+                            <i class="bi bi-check-circle"></i> Create
+                        </button>
+                    </div>
+                    <div class="col-md-3">
+                        <a asp-controller="Category" asp-action="Index" class="btn btn-outline-secondary w-100 shadow-sm rounded-pill">
+                            <i class="bi bi-arrow-left"></i> Back to List
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

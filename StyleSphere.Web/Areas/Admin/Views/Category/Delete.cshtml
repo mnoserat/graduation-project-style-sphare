@@ -1,0 +1,35 @@
+﻿@model Category
+<div class="card shadow-lg border-0 rounded-4 mt-5">
+    <div class="card-header bg-danger text-white text-center py-3 rounded-top">
+        <h2 class="mb-0">
+            <i class="bi bi-trash-fill"></i> Delete Category
+        </h2>
+    </div>
+    <div class="card-body bg-light p-5">
+        <form method="post">
+            <input asp-for="Id" type="hidden" />
+            <div class="border p-4 bg-white rounded-3 shadow-sm">
+                <div class="form-floating mb-4">
+                    <input asp-for="Name" disabled class="form-control shadow-sm border-0 rounded-3" />
+                    <label asp-for="Name" class="text-secondary">Category Name</label>
+                </div>
+                <div class="form-floating mb-4">
+                    <input asp-for="DisplayOrder" disabled class="form-control shadow-sm border-0 rounded-3" />
+                    <label asp-for="DisplayOrder" class="text-secondary">Display Order</label>
+                </div>
+                <div class="row g-3 mt-4 text-center">
+                    <div class="col-12 col-md-4">
+                        <button type="submit" class="btn btn-danger w-100 shadow-sm rounded-pill">
+                            <i class="bi bi-trash"></i> Delete
+                        </button>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <a asp-controller="Category" asp-action="Index" class="btn btn-outline-secondary w-100 shadow-sm rounded-pill">
+                            <i class="bi bi-arrow-left"></i> Back to List
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

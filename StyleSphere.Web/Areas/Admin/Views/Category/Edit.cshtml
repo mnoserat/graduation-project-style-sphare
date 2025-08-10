@@ -1,0 +1,41 @@
+﻿@model Category
+<div class="card shadow-lg border-0 rounded-4 mt-5">
+    <div class="card-header bg-primary text-white text-center py-3 rounded-top">
+        <h2 class="mb-0">
+            <i class="bi bi-pencil-square"></i> Edit Category
+        </h2>
+    </div>
+    <div class="card-body bg-light p-5">
+        <form method="post">
+            <input asp-for="Id" type="hidden" />
+            <div class="border p-4 bg-white rounded-3 shadow-sm">
+                <div class="form-floating mb-4">
+                    <input asp-for="Name" class="form-control shadow-sm border-0 rounded-3" placeholder="Category Name" />
+                    <label asp-for="Name" class="text-secondary">Category Name</label>
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+                <div class="form-floating mb-4">
+                    <input asp-for="DisplayOrder" class="form-control shadow-sm border-0 rounded-3" placeholder="Display Order" />
+                    <label asp-for="DisplayOrder" class="text-secondary">Display Order</label>
+                    <span asp-validation-for="DisplayOrder" class="text-danger small"></span>
+                </div>
+                <div class="row g-3 mt-4 text-center">
+                    <div class="col-12 col-md-4">
+                        <button type="submit" class="btn btn-primary w-100 shadow-sm rounded-pill">
+                            <i class="bi bi-save"></i> Update
+                        </button>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <a asp-controller="Category" asp-action="Index" class="btn btn-outline-secondary w-100 shadow-sm rounded-pill">
+                            <i class="bi bi-arrow-left"></i> Back to List
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

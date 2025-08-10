@@ -1,0 +1,69 @@
+﻿@model Company
+
+<div class="card shadow-lg border-0 rounded-4 my-5">
+    <div class="card-header bg-primary text-white text-center py-3 rounded-top">
+        <h2 class="mb-0">
+            <i class="bi bi-building"></i> @(Model.Id != 0 ? "Update" : "Create") Company
+        </h2>
+    </div>
+    <div class="card-body bg-light p-5">
+        <form method="post" class="row" enctype="multipart/form-data">
+            <input asp-for="Id" type="hidden" />
+            <div class="border p-4 bg-white rounded-3 shadow-sm">
+                <div class="form-floating mb-4">
+                    <input asp-for="Name" class="form-control shadow-sm border-0 rounded-3" placeholder="Company Name" />
+                    <label asp-for="Name" class="text-secondary">Name</label>
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+                <div class="form-floating mb-4">
+                    <input asp-for="PhoneNumber" class="form-control shadow-sm border-0 rounded-3" placeholder="Phone Number" />
+                    <label asp-for="PhoneNumber" class="text-secondary">Phone Number</label>
+                    <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                </div>
+                <div class="form-floating mb-4">
+                    <input asp-for="StreetAddress" class="form-control shadow-sm border-0 rounded-3" placeholder="Street Address" />
+                    <label asp-for="StreetAddress" class="text-secondary">Street Address</label>
+                    <span asp-validation-for="StreetAddress" class="text-danger small"></span>
+                </div>
+                <div class="form-floating mb-4">
+                    <input asp-for="City" class="form-control shadow-sm border-0 rounded-3" placeholder="City" />
+                    <label asp-for="City" class="text-secondary">City</label>
+                    <span asp-validation-for="City" class="text-danger small"></span>
+                </div>
+                <div class="form-floating mb-4">
+                    <input asp-for="State" class="form-control shadow-sm border-0 rounded-3" placeholder="State" />
+                    <label asp-for="State" class="text-secondary">State</label>
+                    <span asp-validation-for="State" class="text-danger small"></span>
+                </div>
+                <div class="form-floating mb-4">
+                    <input asp-for="PostalCode" class="form-control shadow-sm border-0 rounded-3" placeholder="Postal Code" />
+                    <label asp-for="PostalCode" class="text-secondary">Postal Code</label>
+                    <span asp-validation-for="PostalCode" class="text-danger small"></span>
+                </div>
+                <div class="row g-3 mt-4 text-center">
+                    <div class="col-12 col-md-4">
+                        <button type="submit" class="btn btn-primary w-100 shadow-sm rounded-pill">
+                            <i class="bi bi-save"></i> @(Model.Id != 0 ? "Update" : "Create")
+                        </button>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <a asp-controller="Company" asp-action="Index" class="btn btn-outline-secondary w-100 shadow-sm rounded-pill">
+                            <i class="bi bi-arrow-left"></i> Back to List
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        tinymce.init({
+            selector: 'textarea',
+            plugins: 'anchor autolink charmap codesample emoticons lists table visualblocks wordcount',
+            toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | align lineheight | numlist bullist indent outdent',
+        });
+    </script>
+    <partial name="_ValidationScriptsPartial" />
+}

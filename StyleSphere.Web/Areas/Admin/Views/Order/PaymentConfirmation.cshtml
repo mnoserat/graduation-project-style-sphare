@@ -1,0 +1,28 @@
+﻿@model int
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 text-center">
+            <h1 class="text-success fw-bold">
+                <i class="bi bi-check-circle-fill"></i> Payment Successful!
+            </h1>
+            <p class="fs-4">
+                Order Number: <span class="text-primary">@Model</span>
+            </p>
+            <img src="~/images/lawn_leaf.jpg" class="img-fluid rounded shadow-lg my-4"
+                 alt="Payment Success" style="max-width: 75%;" />
+        </div>
+        <div class="col-12 text-center">
+            <p class="text-danger fw-bold fs-5">
+                Your payment has been successfully processed!
+            </p>
+            <a asp-area="Admin"
+               asp-controller="Order"
+               asp-action="Details"
+               asp-route-orderId="@Model"
+               class="btn btn-primary btn-lg shadow-sm rounded-pill mt-3">
+                <i class="bi bi-box-arrow-left"></i> Back to Order Details
+            </a>
+        </div>
+    </div>
+</div>

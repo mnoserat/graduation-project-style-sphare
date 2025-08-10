@@ -1,0 +1,54 @@
+﻿@model List<Category>
+
+<div class="card shadow-lg border-0 rounded-4 mt-5">
+    <div class="card-header bg-dark text-white text-center py-3 rounded-top">
+        <h2 class="mb-0">
+            <i class="bi bi-list-task"></i> Category List
+        </h2>
+    </div>
+    <div class="card-body bg-light p-5">
+        <div class="row pb-4">
+            <div class="col-6"></div>
+            <div class="col-6 text-end">
+                <a asp-controller="Category" asp-action="Create" class="btn btn-success shadow-sm rounded-pill">
+                    <i class="bi bi-plus-circle"></i> Create New Category
+                </a>
+            </div>
+        </div>
+
+        <table class="table table-hover table-striped shadow-sm rounded-3">
+            <thead class="bg-secondary text-white">
+                <tr>
+                    <th>Category Name</th>
+                    <th>Display Order</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var obj in Model.OrderBy(u => u.DisplayOrder))
+                {
+                    <tr>
+                        <td>@obj.Name</td>
+                        <td>@obj.DisplayOrder</td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <a asp-controller="Category" asp-action="Edit" asp-route-id="@obj.Id" class="btn btn-primary mx-1 shadow-sm rounded-pill">
+                                    <i class="bi bi-pencil-square"></i> Edit
+                                </a>
+                                <a asp-controller="Category" asp-action="Delete" asp-route-id="@obj.Id" class="btn btn-danger mx-1 shadow-sm rounded-pill">
+                                    <i class="bi bi-trash-fill"></i> Delete
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                else if (!Model.Any())
+                {
+                <tr>
+                    <td colspan="3" class="text-center text-muted">No categories found.</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

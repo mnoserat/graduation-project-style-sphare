@@ -1,0 +1,94 @@
+﻿@model StyleSphere.Models.UserInfoViewModel
+
+<div class="container py-5">
+    <h2 class="text-center text-primary mb-4">
+        <i class="bi bi-rulers"></i> اختيار الملابس المناسبة
+    </h2>
+    <form asp-action="Index" method="post" class="bg-light p-4 rounded shadow-sm">
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <div class="form-group">
+                    <label asp-for="Height" class="form-label">الطول (سم)</label>
+                    <input asp-for="Height" class="form-control" />
+                    <span asp-validation-for="Height" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="form-group">
+                    <label asp-for="Weight" class="form-label">الوزن (كجم)</label>
+                    <input asp-for="Weight" class="form-control" />
+                    <span asp-validation-for="Weight" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <div class="form-group">
+                    <label asp-for="Age" class="form-label">العمر</label>
+                    <input asp-for="Age" class="form-control" />
+                    <span asp-validation-for="Age" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="form-group">
+                    <label asp-for="Gender" class="form-label">الجنس</label>
+                    <select asp-for="Gender" class="form-control">
+                        <option value="">اختر الجنس</option>
+                        <option value="Male">ذكر</option>
+                        <option value="Female">أنثى</option>
+                    </select>
+                    <span asp-validation-for="Gender" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+        <div class="form-group text-center">
+            <button type="submit" class="btn btn-primary btn-lg">
+                <i class="bi bi-check-circle"></i> احصل على مقاسات ملابس
+            </button>
+        </div>
+    </form>
+
+    @if (Model.Tips != null && Model.Tips.Any())
+    {
+        <div class="tips-container text-center mt-5">
+            <h3 class="text-center text-success">
+                <i class="bi bi-lightbulb"></i> مقاسات الملابس المقترحة:
+            </h3>
+            <ul class="list-group list-group-flush">
+                @foreach (var tip in Model.Tips)
+                {
+                    <li class="list-group-item text-center">@tip</li>
+                }
+            </ul>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+<style>
+    .form-group label {
+        font-weight: bold;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border-color: #007bff;
+    }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+
+    .tips-container ul {
+        margin-top: 20px;
+    }
+
+    .tips-container h3 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+    }
+</style>
